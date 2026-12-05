@@ -6,7 +6,10 @@ import { authMiddleware } from "../middlewares/authMiddleware.js";
 
 const router = express.Router();
 
-const JWT_SECRET = process.env.JWT_SECRET || "metro-secret";
+if (!process.env.JWT_SECRET) {
+  throw new Error("JWT_SECRET is missing. Copy .env.example to .env and set it.");
+}
+const JWT_SECRET = process.env.JWT_SECRET;
 const JWT_EXPIRES_IN = "2h";
 
 router.post("/register", async (req, res) => {
